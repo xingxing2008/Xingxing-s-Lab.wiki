@@ -1,6 +1,8 @@
 # Seewo Login Api
 
-类型：POST + Https
+类型：POST + Http
+
+POST http://id.seewo.com/login
 
 Header：
 - Content-Type=application/x-www-form-urlencoded; charset=UTF-8
