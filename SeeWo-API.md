@@ -5,7 +5,7 @@
 POST http://id.seewo.com/login
 
 Header：
-- Content-Type=application/x-www-form-urlencoded; charset=UTF-8
+- Content-Type:application/x-www-form-urlencoded; charset=UTF-8
 
 ~~***(其他不重要,不影响使用)***~~
 
@@ -60,3 +60,62 @@ Body:
   }
 
 } 
+
+```
+
+
+
+# SeeWo POST_ATTENDANCE_EVENT_V1_RECORD_STUDENT API
+
+类型： POST + Https
+
+POST https://campus.seewo.com/apis.json?action=POST_ATTENDANCE_EVENT_V1_RECORD_STUDENT
+
+Header
+- Contect-Type:application/json
+- Cookie:x-auth-token=在Seewo Login API 拿到的 Token
+
+Body
+
+```
+{
+  "action": "POST_ATTENDANCE_EVENT_V1_RECORD_STUDENT",
+  "params": {
+    "attendDate": "2021-XX-XX",
+    "eventId": "eventid", //一个考勤的eventid
+    "searchKey": "",
+    "page": 1, //size限制的页数
+    "size": X //一个json要返回多少
+  }
+}
+```
+
+返回：
+
+```
+{
+  "data": {
+    "page": 1,
+    "pageSize": X,
+    "result": [
+      {
+        "attendStatus": 3,
+        "attendTime": "",
+        "className": "",
+        "classUid": "",
+        "classroomId": "",
+        "classroomName": "",
+        "departmentName": "",
+        "groupTag": "",
+        "locationName": "",
+        "sortStatus": 7,
+        "studentCode": "",
+        "studentName": "",
+        "studentUid": ""
+      }],
+    "totalCount": X
+  },
+  "message": "操作成功",
+  "statusCode": 200
+}
+```
